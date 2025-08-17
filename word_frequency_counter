@@ -1,0 +1,47 @@
+import sys
+
+file_path = "C:\\Users\\User\\Downloads\\try_txt.txt"
+
+def word_frequency_counter(file_path, N):
+
+#put all words in a list
+    with open (file_path, 'r') as file:
+        txt = file.read()
+
+    words_list = txt.split()
+
+#use dictionary to number the appearances of each word
+    words_dict = {}
+    for word in words_list:
+        if word in words_dict:
+            words_dict[word] += 1
+        else:
+            words_dict[word] = 1
+
+#dont sort the dictionary and just move it into a list by value
+    def my_idea():
+        values_sum = sum(words_dict.values())
+        sorted_words_list = [None] * values_sum
+        for word in words_dict:
+            sorted_words_list[words_dict[word] - 1] = word
+        #sorted_words_list.reverse() 
+        #sorted_words_list = list(filter(None,sorted_words_list))
+        return sorted_words_list
+    
+    sorted_words_list = my_idea()
+
+#printing the first N elements
+    #for i in range(N):
+        #print(sorted_words_list[i])
+    i = len(sorted_words_list) - 1 
+    while i >= 0 and N > 0:
+        if sorted_words_list[i] != None:
+            print("word: " + sorted_words_list[i] , i + 1, " times")
+            N -= 1
+        i -= 1
+
+
+
+if __name__ == "__main__":
+    word_frequency_counter(file_path , int(input("enter your N ")))
+    
